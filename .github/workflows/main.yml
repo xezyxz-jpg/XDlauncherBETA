@@ -1,0 +1,45 @@
+
+name: XD Launcher Windows Build
+
+on:
+  workflow_dispatch:
+  push:
+    branches:
+      - main
+      - master
+
+jobs:
+  build:
+    runs-on: windows-latest
+
+    steps:
+      - name: Download source
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js
+        uses: actions/setup-node@v4
+        with:
+          node-version: 22.16.0
+          cache: pnpm
+
+      - name: Setup pnpm
+        uses: pnpm/action-setup@v6
+
+      - name: Install dependencies
+        run: pnpm install --frozen-lockfile
+
+      - name: Build interface
+        run: pnpm run --prefix xmcl-keystone-ui build
+
+      - name: Build launcher
+        run: pnpm run --prefix xmcl-electron-app build
+        env:
+          NODE_ENV: production
+          BUILD_NUMBER: 1
+
+      - name: Upload Windows build
+        uses: actions/upload-artifact@v4
+        with:
+          name: XD-Launcher-Windows
+          path: xmcl-electron-app/build/output/win-unpacked/
+          if-no-files-found: error
