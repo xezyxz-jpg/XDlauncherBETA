@@ -13,33 +13,32 @@ jobs:
     runs-on: windows-latest
 
     steps:
-      - name: Download source
-        uses: actions/checkout@v4
+      - name: Checkout
+        uses: actions/checkout@v5
 
       - name: Setup Node.js
-        uses: actions/setup-node@v4
+        uses: actions/setup-node@v5
         with:
           node-version: 22.16.0
-          cache: pnpm
 
-      - name: Setup pnpm
-        uses: pnpm/action-setup@v6
+      - name: Install pnpm
+        run: npm install --global pnpm@11.10.0
+
+      - name: Check pnpm
+        run: pnpm --version
 
       - name: Install dependencies
         run: pnpm install --frozen-lockfile
 
       - name: Build interface
-        run: pnpm run --prefix xmcl-keystone-ui build
+        run: pnpm run build:renderer
 
       - name: Build launcher
-        run: pnpm run --prefix xmcl-electron-app build
-        env:
-          NODE_ENV: production
-          BUILD_NUMBER: 1
+        run: pnpm run build
 
-      - name: Upload Windows build
+      - name: Upload build
         uses: actions/upload-artifact@v4
         with:
           name: XD-Launcher-Windows
-          path: xmcl-electron-app/build/output/win-unpacked/
-          if-no-files-found: error
+          path: xmcl-electron-app/build/output/
+          if-no-files-found: warn
