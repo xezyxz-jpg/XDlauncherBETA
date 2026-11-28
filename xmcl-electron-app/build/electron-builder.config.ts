@@ -13,23 +13,23 @@ const linuxPackageScripts = {
 }
 
 export const config = {
-  productName: 'Nova Launcher',
-  appId: 'app.nova.launcher',
+  productName: 'XD Launcher',
+  appId: 'app.xdlauncher.beta',
   directories: {
     output: 'build/output',
     buildResources: 'build',
     app: '.',
   },
   protocols: {
-    name: 'Nova Launcher',
-    schemes: ['nova'],
+    name: 'XD Launcher',
+    // Keep XMCL's existing deep-link scheme for compatibility with the
+    // launcher runtime, which handles xmcl:// links.
+    schemes: ['xmcl'],
   },
-  // assign publish for auto-updater
-  // set this to your own repo!
   publish: [{
     provider: 'github',
-    owner: 'voxelum',
-    repo: 'x-minecraft-launcher',
+    owner: 'xezyxz-jpg',
+    repo: 'XDlauncherBETA',
   }],
   files: [{
     from: 'dist',
@@ -45,10 +45,10 @@ export const config = {
     to: 'agent-documents',
     filter: ['**/*.md'],
   }],
-  artifactName: 'nova-launcher-${version}-${platform}-${arch}.${ext}',
+  artifactName: 'xdlauncher-${version}-${platform}-${arch}.${ext}',
   appx: {
-    displayName: 'Nova Launcher',
-    applicationId: 'nova-launcher',
+    displayName: 'XD Launcher',
+    applicationId: 'xdlauncher',
     identityName: 'xmcl',
     backgroundColor: 'transparent',
     publisher: process.env.PUBLISHER,
@@ -56,7 +56,7 @@ export const config = {
     setBuildNumber: true,
   },
   dmg: {
-    artifactName: 'nova-launcher-${version}-${arch}.${ext}',
+    artifactName: 'xdlauncher-${version}-${arch}.${ext}',
     contents: [
       {
         x: 410,
@@ -81,7 +81,7 @@ export const config = {
       },
     ],
     extendInfo: {
-      NSLocalNetworkUsageDescription: 'XMCL and Minecraft need access to your local network to discover and connect to LAN games and servers.',
+      NSLocalNetworkUsageDescription: 'XD Launcher and Minecraft need access to your local network to discover and connect to LAN games and servers.',
       NSMicrophoneUsageDescription: 'A Minecraft mod wants to access your microphone.',
       NSCameraUsageDescription: 'Please give us access to your camera',
       'com.apple.security.device.audio-input': true,
@@ -107,17 +107,17 @@ export const config = {
     ],
   },
   linux: {
-    executableName: 'nova-launcher',
+    executableName: 'xdlauncher',
     electronLanguages: ['en-US'],
     desktop: {
       entry: {
         MimeType: 'x-scheme-handler/xmcl',
-        StartupWMClass: 'nova-launcher',
+        StartupWMClass: 'xdlauncher',
       },
     },
     category: 'Game',
     icon: 'icons/dark.icns',
-    artifactName: 'nova-launcher-${version}-${arch}.${ext}',
+    artifactName: 'xdlauncher-${version}-${arch}.${ext}',
     target: [
       { target: 'deb', arch: ['x64', 'arm64'] },
       { target: 'rpm', arch: ['x64', 'arm64'] },
